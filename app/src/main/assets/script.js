@@ -1,15 +1,15 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, updateDoc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 /* 1) Paste your Firebase web app config below.
    Firebase Console -> Project settings -> General -> Your apps -> Web app */
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyBfviGopy7oBk4nLGYfkmCVKqnH1GtuRMA",
+  authDomain: "dise-e01c7.firebaseapp.com",
+  projectId: "dise-e01c7",
+  storageBucket: "dise-e01c7.firebasestorage.app",
+  messagingSenderId: "795566273429",
+  appId: "1:795566273429:web:0bdd30c8aa7e89641a3c9c"
 };
 
 const $ = (id) => document.getElementById(id);
@@ -43,9 +43,8 @@ function sound(type="tick"){
     osc.start(now);osc.stop(now+duration+.02);
   }catch(e){/* Sound is optional if browser audio is unavailable. */}
 }
-function escapeText(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function initials(name){return (name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
-function makeRoomCode(){return Math.random().toString(10).slice(2,8).padEnd(6,"0")}
+function makeRoomCode(){return String(Math.floor(100000+Math.random()*900000))}
 function getNames(){return [ $("playerName1").value.trim()||"Player One", $("playerName2").value.trim()||"Player Two" ]}
 function playerObject(name,photo){return {name,photo:photo||"",score:0,joinedAt:Date.now()}}
 function setAvatar(el,player,fallback){el.textContent=initials(player?.name||fallback);el.style.backgroundImage=player?.photo?`url("${player.photo}")`:"none";if(player?.photo)el.textContent=""}
@@ -67,7 +66,8 @@ $("photo1").addEventListener("change",e=>resizePhoto(e.target.files[0],0));
 $("photo2").addEventListener("change",e=>resizePhoto(e.target.files[0],1));
 
 function initFirebase(){
-  if(!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("PASTE_"))throw new Error("Add your Firebase config in script.js first.");
+  if(db)return;
+  if(!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("PASTE_") || firebaseConfig.appId.includes("PASTE_"))throw new Error("Firebase is not configured yet. Add the web app config first.");
   app=initializeApp(firebaseConfig);db=getFirestore(app);
 }
 function roomRef(id){return doc(db,"gameRooms",id)}
@@ -94,7 +94,7 @@ async function joinRoom(){
     await runTransaction(db,async tx=>{
       const snap=await tx.get(ref);if(!snap.exists())throw new Error("Room not found. Check the code.");
       const data=snap.data();if(data.players?.[1])throw new Error("This room already has two players.");
-      const names=getNames();data.players[1]=playerObject(names[0],photoData[0]);data.status="ready";data.updatedAt=serverTimestamp();tx.update(ref,{players:data.players,status:"ready",updatedAt:serverTimestamp()});
+      const names=getNames();data.players[1]=playerObject(names[1],photoData[1]);data.status="ready";data.updatedAt=serverTimestamp();tx.update(ref,{players:data.players,status:"ready",updatedAt:serverTimestamp()});
     });
     roomId=code;myPlayer=1;startRoomListener();showGame();setStatus("");
   }catch(err){setStatus(err.message||"Could not join room.")}

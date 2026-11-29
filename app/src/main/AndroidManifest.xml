@@ -4,7 +4,9 @@
 
     <application
         android:allowBackup="false"
-        android:label="Spin &amp; Bond"
+        android:icon="@drawable/ic_love_dose"
+        android:label="Love Dose"
+        android:roundIcon="@drawable/ic_love_dose"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity

@@ -1,6 +1,6 @@
-# Spin & Bond — Android APK project
+# Love Dose — Android APK project
 
-This Android project packages the existing Spin & Bond game (HTML/CSS/JavaScript) inside an Android WebView hosted by a Kotlin + Jetpack Compose app. The original game UI, five modes, 10 prompts per mode, six-digit Firestore rooms, live room updates, wheel, dice, score and turns are kept in `app/src/main/assets/`.
+This Android project packages the existing Love Dose game (HTML/CSS/JavaScript) inside an Android WebView hosted by a Kotlin + Jetpack Compose app. The original game UI, five modes, 10 prompts per mode, six-digit Firestore rooms, live room updates, wheel, dice, score and turns are kept in `app/src/main/assets/`.
 
 ## 1. Configure Firebase
 
@@ -26,14 +26,14 @@ service cloud.firestore {
 
 ## 2. GitHub Actions build
 
-1. Create a GitHub repository, e.g. `Spin-Bond-Android`.
+1. Create a GitHub repository, e.g. `Love-Dose-Android`.
 2. Upload all files and folders from this project to the repository root (including the hidden `.github` folder).
 3. Commit to the `main` branch.
-4. Open the repository → **Actions** → **Spin & Bond Android APK**.
+4. Open the repository → **Actions** → **Love Dose Android APK**.
 5. Wait for the green successful run.
-6. Open that run and download `Spin-and-Bond-Debug-APK` and `Spin-and-Bond-Release-APK` from Artifacts.
+6. Open that run and download `Love-Dose-Debug-APK` and `Love-Dose-Release-APK` from Artifacts.
 
-You can also trigger a build manually using **Actions → Spin & Bond Android APK → Run workflow**.
+You can also trigger a build manually using **Actions → Love Dose Android APK → Run workflow**.
 
 ## 3. APK signing note
 
@@ -41,9 +41,9 @@ Both variants are built for testing. The release variant currently uses the debu
 
 ## 4. Project layout
 
-- `app/src/main/assets/index.html` — existing game screen
-- `app/src/main/assets/style.css` — existing responsive glass UI
-- `app/src/main/assets/script.js` — existing Firebase, prompts, wheel, dice and scoring logic
+- `app/src/main/assets/index.html` — Love Dose game screen
+- `app/src/main/assets/style.css` — responsive liquid Material UI
+- `app/src/main/assets/script.js` — Firebase, prompts, wheel, dice and scoring logic
 - `app/src/main/java/com/madhu/spinbond/MainActivity.kt` — Kotlin Compose host and WebView integration
 - `.github/workflows/android.yml` — automatic Debug + Release APK workflow
 

@@ -3,110 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#10101d" />
-  <title>Spin & Bond — Couple + Friendship Game</title>
+  <meta name="theme-color" content="#fff8fb" />
+  <meta name="description" content="Love Dose is a playful two-player game for prompts, laughs, and little memories." />
+  <title>Love Dose — Playful moments for two</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="liquid liquid-one"></div><div class="liquid liquid-two"></div>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Spin and Bond home"><span class="brand-mark">✦</span><span>spin<span class="brand-amp">&</span>bond</span></a>
-      <span class="live-pill"><i></i> REAL-TIME PLAY</span>
+      <a class="brand" href="#" aria-label="Love Dose home"><span class="brand-mark">♥</span><span>love<span class="brand-accent">dose</span></span></a>
+      <span class="live-pill"><i></i> LIVE PLAY</span>
     </header>
 
     <section class="hero">
-      <div class="eyebrow"><span>✧</span> GOOD VIBES. UNEXPECTED MOMENTS.</div>
-      <h1>Roll the dice.<br><em>Make a memory.</em></h1>
-      <p>One room, two players, ten fun prompts. Let the wheel decide what happens next.</p>
+      <div class="eyebrow"><span>♥</span> SMALL GAME. BIG FEELINGS.</div>
+      <h1>A little more<br><em>love, every round.</em></h1>
+      <p>Pick a vibe, invite your person, and let Love Dose turn an ordinary moment into a memory.</p>
+      <div class="hero-stats"><span><b>10</b> prompts</span><span><b>2</b> players</span><span><b>∞</b> memories</span></div>
     </section>
 
     <section class="panel setup-panel" id="setupPanel">
-      <div class="section-heading"><div><span class="step-tag">01 / SETUP</span><h2>Choose your vibe</h2></div><span class="sparkle">✧</span></div>
+      <div class="section-heading"><div><span class="step-tag">01 · PICK A VIBE</span><h2>What feels right today?</h2></div><span class="sparkle">✦</span></div>
       <div class="mode-grid" id="modeGrid">
-        <button class="mode-card active" data-mode="couples"><span>❤️</span><b>Couples</b><small>Sweet moments</small></button>
-        <button class="mode-card" data-mode="lovers"><span>💗</span><b>Lovers</b><small>Know each other</small></button>
-        <button class="mode-card" data-mode="oneSide"><span>💌</span><b>One-side</b><small>Feel-good prompts</small></button>
-        <button class="mode-card" data-mode="friendship"><span>🤝</span><b>Friendship</b><small>Bestie energy</small></button>
-        <button class="mode-card" data-mode="besties"><span>😂</span><b>Best friends</b><small>Laugh together</small></button>
+        <button class="mode-card active" data-mode="couples"><span>♥</span><b>Couples</b><small>Sweet moments</small></button>
+        <button class="mode-card" data-mode="lovers"><span>♡</span><b>Lovers</b><small>Know each other</small></button>
+        <button class="mode-card" data-mode="oneSide"><span>✉</span><b>Self love</b><small>Feel-good prompts</small></button>
+        <button class="mode-card" data-mode="friendship"><span>☻</span><b>Friendship</b><small>Bestie energy</small></button>
+        <button class="mode-card" data-mode="besties"><span>☀</span><b>Best friends</b><small>Laugh together</small></button>
       </div>
 
       <div class="player-setup">
-        <div class="section-heading compact"><div><span class="step-tag">02 / PLAYERS</span><h2>Who's playing?</h2></div></div>
+        <div class="section-heading compact"><div><span class="step-tag">02 · YOUR PEOPLE</span><h2>Who's playing?</h2></div></div>
         <div class="players-input-grid">
-          <label class="player-input-card">
+          <div class="player-input-card">
             <div class="avatar-preview" id="avatarPreview1">P1</div>
-            <span class="field-label">PLAYER ONE</span>
-            <input id="playerName1" maxlength="18" placeholder="Enter name" value="Player One" />
+            <div class="player-fields"><span class="field-label">PLAYER ONE</span><input id="playerName1" maxlength="18" placeholder="Enter name" value="Player One" /></div>
             <label class="upload-label" for="photo1">＋ Add photo</label><input class="file-input" id="photo1" type="file" accept="image/*" />
-          </label>
-          <label class="player-input-card">
+          </div>
+          <div class="player-input-card">
             <div class="avatar-preview second" id="avatarPreview2">P2</div>
-            <span class="field-label">PLAYER TWO</span>
-            <input id="playerName2" maxlength="18" placeholder="Enter name" value="Player Two" />
+            <div class="player-fields"><span class="field-label">PLAYER TWO</span><input id="playerName2" maxlength="18" placeholder="Enter name" value="Player Two" /></div>
             <label class="upload-label" for="photo2">＋ Add photo</label><input class="file-input" id="photo2" type="file" accept="image/*" />
-          </label>
+          </div>
         </div>
-        <p class="hint">Tip: Both players can join the same room from different phones.</p>
+        <p class="hint">Invite someone special with a six-digit room code.</p>
       </div>
 
       <div class="room-actions">
-        <button class="primary-btn" id="createRoomBtn"><span>✦</span> Create a room</button>
+        <button class="primary-btn" id="createRoomBtn"><span>♥</span> Create a room</button>
         <div class="or-divider"><span></span> OR <span></span></div>
-        <div class="join-row"><input id="roomCodeInput" maxlength="6" placeholder="Enter 6-digit room code" autocomplete="off" /><button class="secondary-btn" id="joinRoomBtn">Join room <span>→</span></button></div>
+        <div class="join-row"><input id="roomCodeInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit room code" autocomplete="off" /><button class="secondary-btn" id="joinRoomBtn">Join room <span>→</span></button></div>
       </div>
       <p class="status-line" id="setupStatus" role="status"></p>
     </section>
 
     <section class="game-area hidden" id="gameArea">
-      <div class="room-strip panel">
-        <div><span class="step-tag">YOUR ROOM</span><strong id="roomCodeLabel">------</strong></div>
-        <button class="copy-btn" id="copyRoomBtn">Copy code <span>▣</span></button>
-        <span class="connection-state" id="connectionState"><i></i> Connecting</span>
-      </div>
-
-      <div class="scoreboard panel">
-        <div class="score-player" id="scorePlayer1"><div class="score-avatar" id="scoreAvatar1">P1</div><b id="scoreName1">Player One</b><strong id="score1">0</strong><small>POINTS</small></div>
-        <div class="score-middle"><span>VS</span><small>ROUND <b id="roundNumber">1</b></small></div>
-        <div class="score-player" id="scorePlayer2"><div class="score-avatar" id="scoreAvatar2">P2</div><b id="scoreName2">Player Two</b><strong id="score2">0</strong><small>POINTS</small></div>
-      </div>
-
+      <div class="room-strip panel"><div><span class="step-tag">YOUR LOVE ROOM</span><strong id="roomCodeLabel">------</strong></div><button class="copy-btn" id="copyRoomBtn">Copy code <span>▣</span></button><span class="connection-state" id="connectionState"><i></i> Connecting</span></div>
+      <div class="scoreboard panel"><div class="score-player" id="scorePlayer1"><div class="score-avatar" id="scoreAvatar1">P1</div><b id="scoreName1">Player One</b><strong id="score1">0</strong><small>DOSES</small></div><div class="score-middle"><span>♥</span><small>ROUND <b id="roundNumber">1</b></small></div><div class="score-player" id="scorePlayer2"><div class="score-avatar" id="scoreAvatar2">P2</div><b id="scoreName2">Player Two</b><strong id="score2">0</strong><small>DOSES</small></div></div>
       <div class="turn-banner" id="turnBanner">Waiting for players…</div>
-
       <div class="game-grid">
-        <section class="panel wheel-panel">
-          <div class="section-heading compact"><div><span class="step-tag">THE BIG SPIN</span><h2>Spin the wheel</h2></div><span class="mini-icon">⟳</span></div>
-          <div class="wheel-wrap">
-            <div class="wheel-pointer">▼</div>
-            <div class="wheel" id="wheel"><div class="wheel-center">✦</div></div>
-          </div>
-          <p class="wheel-caption">10 prompts • 5-second spin</p>
-          <button class="primary-btn spin-btn" id="spinBtn">⟳ &nbsp; SPIN NOW</button>
-          <div class="result-card hidden" id="wheelResult"><span>YOUR PROMPT</span><strong id="wheelResultText"></strong></div>
-        </section>
-
-        <section class="panel dice-panel">
-          <div class="section-heading compact"><div><span class="step-tag">ROLL & PLAY</span><h2>Lucky dice</h2></div><span class="mini-icon">⚄</span></div>
-          <div class="dice-stage"><div class="dice" id="dice"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div></div>
-          <p class="dice-caption" id="diceCaption">Roll to reveal your number</p>
-          <button class="secondary-btn roll-btn" id="rollBtn">⚄ &nbsp; ROLL DICE</button>
-          <div class="result-card dice-result hidden" id="diceResult"><span>DICE SAYS</span><strong id="diceResultText">—</strong></div>
-          <p class="hint dice-hint">Roll result gives the round points. Complete the wheel prompt to earn them.</p>
-        </section>
+        <section class="panel wheel-panel"><div class="section-heading compact"><div><span class="step-tag">THE BIG SPIN</span><h2>Find your prompt</h2></div><span class="mini-icon">↻</span></div><div class="wheel-wrap"><div class="wheel-pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-center">♥</div></div></div><p class="wheel-caption">10 prompts · 5-second spin</p><button class="primary-btn spin-btn" id="spinBtn">↻ &nbsp; SPIN NOW</button><div class="result-card hidden" id="wheelResult"><span>YOUR PROMPT</span><strong id="wheelResultText"></strong></div></section>
+        <section class="panel dice-panel"><div class="section-heading compact"><div><span class="step-tag">ROLL & PLAY</span><h2>Lucky dose</h2></div><span class="mini-icon">⚄</span></div><div class="dice-stage"><div class="dice" id="dice"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div></div><p class="dice-caption" id="diceCaption">Roll to reveal your number</p><button class="secondary-btn roll-btn" id="rollBtn">⚄ &nbsp; ROLL DICE</button><div class="result-card dice-result hidden" id="diceResult"><span>DICE SAYS</span><strong id="diceResultText">—</strong></div><p class="hint dice-hint">Complete the prompt to collect your points.</p></section>
       </div>
-
-      <section class="panel challenge-panel">
-        <div class="section-heading compact"><div><span class="step-tag">CURRENT CHALLENGE</span><h2>Make it memorable</h2></div><span class="challenge-icon">♡</span></div>
-        <p id="challengeText">Spin the wheel to get your first prompt.</p>
-        <div class="challenge-actions"><button class="complete-btn" id="completeBtn" disabled>✓ Mark as completed</button><button class="skip-btn" id="skipBtn">Skip this round</button></div>
-      </section>
+      <section class="panel challenge-panel"><div class="section-heading compact"><div><span class="step-tag">CURRENT CHALLENGE</span><h2>Make it memorable</h2></div><span class="challenge-icon">♡</span></div><p id="challengeText">Spin the wheel to get your first prompt.</p><div class="challenge-actions"><button class="complete-btn" id="completeBtn" disabled>✓ Mark as completed</button><button class="skip-btn" id="skipBtn">Skip this round</button></div></section>
       <button class="leave-btn" id="leaveBtn">Leave room</button>
     </section>
 
-    <footer class="footer"><div class="footer-logo">✦ spin&bond</div><p>Made for good conversations and happy memories.</p><a href="https://www.instagram.com/pottiii_talks/" target="_blank" rel="noopener noreferrer">Follow developer @pottiii_talks <span>↗</span></a><small>Play kindly • Respect every player's comfort</small></footer>
+    <footer class="footer"><div class="footer-logo"><span>♥</span> love dose</div><p>Made for good conversations and happy memories.</p><small>Play kindly · Respect every player's comfort</small></footer>
   </main>
   <div class="toast" id="toast" role="status"></div>
   <script type="module" src="script.js"></script>
