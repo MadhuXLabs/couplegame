@@ -48,3 +48,7 @@ Both variants are built for testing. The release variant currently uses the debu
 - `.github/workflows/android.yml` — automatic Debug + Release APK workflow
 
 The app uses a secure local HTTPS origin (`appassets.androidplatform.net`) so the existing JavaScript ES modules can load Firebase's hosted SDK. The image picker is bridged to Android's photo picker.
+
+## 5. Love Dose sharing and prompts
+
+Each of the five modes now includes 15 prompts with more interactive activities, conversation starters, challenges, and memory-making ideas. The footer includes a **Share APK** button that opens the device share sheet when supported and copies the GitHub project link as a fallback. It also links to the developer Instagram account [@pottiii_talks](https://www.instagram.com/pottiii_talks/) and the developer contact page at [example.com](https://example.com).

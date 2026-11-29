@@ -14,11 +14,11 @@ const firebaseConfig = {
 
 const $ = (id) => document.getElementById(id);
 const prompts = {
-  couples: ["Share your sweetest memory together","Give one genuine compliment","Describe your perfect day together","Tell a funny moment you both remember","Say one thing you appreciate","Choose a song for this moment","Share a dream you both can support","Recreate your first hello","Name one little thing that makes you smile","Say thank you for something small"],
-  lovers: ["What was your first impression?","Share a moment you felt understood","Give a thoughtful compliment","Describe your ideal weekend","Name a song that fits your vibe","Share one thing you admire","Tell a harmless funny secret","Plan a simple happy memory","What always makes you laugh?","Say one kind thing out loud"],
-  oneSide: ["Write a kind note to yourself","Name a quality you value in yourself","Share a song that matches your mood","Describe your happiest memory","Give yourself a confidence boost","Say one thing you are grateful for","Share a dream for your future","Name someone who inspires you","Tell a joke to make the room smile","Choose one positive thought for today"],
-  friendship: ["Tell your funniest shared memory","Give your friend a hype speech","Describe your first meeting","Do your best silly impression","Name one thing you respect","Choose a friendship anthem","Share a harmless embarrassing moment","Plan a mini adventure","Say your friend's best quality","Create a secret handshake"],
-  besties: ["Do a 5-second dance","Make your funniest face","Tell a silly joke","Guess your friend's favourite snack","Recreate a famous pose","Give a dramatic movie dialogue","Say three nice things","Invent a funny nickname","Share your funniest chat memory","Do a friendly victory pose"]
+  couples: ["Share your sweetest memory together","Give one genuine compliment","Describe your perfect day together","Tell a funny moment you both remember","Say one thing you appreciate","Choose a song for this moment","Share a dream you both can support","Recreate your first hello","Name one little thing that makes you smile","Say thank you for something small","Plan a surprise date under 500 rupees","Take turns describing your perfect lazy Sunday","Ask: what makes you feel most loved?","Do a 10-second eye-contact challenge","Make a tiny promise for this week"],
+  lovers: ["What was your first impression?","Share a moment you felt understood","Give a thoughtful compliment","Describe your ideal weekend","Name a song that fits your vibe","Share one thing you admire","Tell a harmless funny secret","Plan a simple happy memory","What always makes you laugh?","Say one kind thing out loud","Guess each other’s comfort food","Ask one curious question you have never asked","Create a two-word nickname for your vibe","Describe a place you want to explore together","Share one brave thing you want to try"],
+  oneSide: ["Write a kind note to yourself","Name a quality you value in yourself","Share a song that matches your mood","Describe your happiest memory","Give yourself a confidence boost","Say one thing you are grateful for","Share a dream for your future","Name someone who inspires you","Tell a joke to make the room smile","Choose one positive thought for today","Celebrate one small win from this week","Take three calm breaths and name your feeling","Design your ideal self-care evening","Say one boundary you are proud of","Share one thing you are ready to learn"],
+  friendship: ["Tell your funniest shared memory","Give your friend a hype speech","Describe your first meeting","Do your best silly impression","Name one thing you respect","Choose a friendship anthem","Share a harmless embarrassing moment","Plan a mini adventure","Say your friend's best quality","Create a secret handshake","Vote on your next snack stop","Tell a story in exactly five words","Swap phones and pick one wholesome photo","Invent a team name and victory pose","Share one thing you want to celebrate together"],
+  besties: ["Do a 5-second dance","Make your funniest face","Tell a silly joke","Guess your friend's favourite snack","Recreate a famous pose","Give a dramatic movie dialogue","Say three nice things","Invent a funny nickname","Share your funniest chat memory","Do a friendly victory pose","Do a rapid-fire this-or-that round","Create a fake movie title about your friendship","Draw each other in 20 seconds","Make up a ridiculous product to sell together","End with your loudest friendship cheer"]
 };
 const modeNames = {couples:"Couples",lovers:"Lovers","oneSide":"One-side lovers",friendship:"Friendship",besties:"Best friends"};
 let app, db, roomId = null, myPlayer = null, roomUnsub = null, currentRoom = null;
@@ -27,6 +27,10 @@ let wheelRotation = 0, spinBusy = false, diceBusy = false, audioCtx = null;
 
 function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 function setStatus(message){$("setupStatus").textContent=message}
+async function copyText(text){
+  if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text);
+  const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();
+}
 function sound(type="tick"){
   try{
     audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
@@ -186,4 +190,11 @@ $("completeBtn").addEventListener("click",completeRound);
 $("skipBtn").addEventListener("click",skipRound);
 $("copyRoomBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(roomId);showToast("Room code copied!")}catch(e){showToast("Room code: "+roomId)}});
 $("leaveBtn").addEventListener("click",()=>{if(roomUnsub)roomUnsub();roomUnsub=null;roomId=null;myPlayer=null;currentRoom=null;selectedPrompt=null;$("gameArea").classList.add("hidden");$("setupPanel").classList.remove("hidden");$("createRoomBtn").disabled=false;window.scrollTo({top:0,behavior:"smooth"})});
+$("shareAppBtn").addEventListener("click",async()=>{
+  const shareData={title:"Love Dose",text:"Play Love Dose together — download the latest APK from the project page.",url:"https://github.com/MadhuXLabs/couplegame"};
+  try{
+    if(navigator.share) await navigator.share(shareData);
+    else {await copyText(`${shareData.text} ${shareData.url}`);showToast("APK link copied — share it with your person!");}
+  }catch(err){if(err?.name!=="AbortError")showToast("Could not open sharing. Copy the project link from GitHub.");}
+});
 renderMode();
